@@ -17,6 +17,10 @@ Optional:
         - uri (required)
     - cpu_configuration (block):
         - architecture (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +40,11 @@ EOT
     cpu_configuration = optional(list(object({
       architecture = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

@@ -25,5 +25,14 @@ resource "aws_lambdamicrovms_image" "lambdamicrovms_images" {
       architecture = cpu_configuration.value.architecture
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
